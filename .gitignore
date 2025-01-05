@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+venv/
+.env
+
+# Go
+bin/
+
+# Node/React
+node_modules/
+build/
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
