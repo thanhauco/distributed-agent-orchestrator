@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package agent;
+
+service AgentService {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Heartbeat (HeartbeatRequest) returns (HeartbeatResponse);
+  rpc SubmitTask (TaskRequest) returns (TaskResponse);
+  rpc GetTaskStatus (TaskStatusRequest) returns (TaskStatusResponse);
+}
+
+message RegisterRequest {
+  string name = 1;
+  string type = 2;
+  repeated string capabilities = 3;
+  map<string, string> metadata = 4;
+}
+
+message RegisterResponse {
+  string agent_id = 1;
+  string status = 2;
+}
+
+message HeartbeatRequest {
+  string agent_id = 1;
+  string status = 2;
+  double timestamp = 3;
+}
+
+message HeartbeatResponse {
+  bool acknowledged = 1;
+}
+
+message TaskRequest {
+  string name = 1;
+  string type = 2;
+  int32 priority = 3;
+  map<string, string> payload = 4;
+}
+
+message TaskResponse {
+  string task_id = 1;
+  string status = 2;
+}
+
+message TaskStatusRequest {
+  string task_id = 1;
+}
+
+message TaskStatusResponse {
+  string task_id = 1;
+  string status = 2;
+  string result = 3;
+}
