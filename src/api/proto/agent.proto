@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package agent;
+
+option go_package = "github.com/thanhauco/agent-system/api/proto";
+
+// Service for agent registration and lifecycle management
+service AgentService {
+  rpc RegisterAgent(RegisterRequest) returns (RegisterResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc SubmitTask(TaskRequest) returns (TaskResponse);
+  rpc GetTaskStatus(TaskStatusRequest) returns (TaskStatusResponse);
+  rpc StreamTaskResults(TaskStatusRequest) returns (stream TaskResult);
+}
+
+message RegisterRequest {
+  string name = 1;
+  string type = 2;
+  repeated Capability capabilities = 3;
+  string version = 4;
+}
+
+message RegisterResponse {
+  string agent_id = 1;
+  string status = 2;
+}
+
+message HeartbeatRequest {
+  string agent_id = 1;
+  string status = 2;
+}
+
+message HeartbeatResponse {
+  bool acknowledged = 1;
+  string next_heartbeat_ms = 2;
+}
+
+message TaskRequest {
+  string name = 1;
+  string type = 2;
+  int32 priority = 3;
+  map<string, string> payload = 4;
+  repeated string dependencies = 5;
+}
+
+message TaskResponse {
+  string task_id = 1;
+  string status = 2;
+}
+
+message TaskStatusRequest {
+  string task_id = 1;
+}
+
+message TaskStatusResponse {
+  string task_id = 1;
+  string status = 2;
+  string assigned_agent_id = 3;
+  map<string, string> result = 4;
+  string error = 5;
+}
+
+message TaskResult {
+  string task_id = 1;
+  string status = 2;
+  map<string, string> result = 3;
+}
+
+message Capability {
+  string name = 1;
+  string version = 2;
+}
